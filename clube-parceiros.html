@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube de Parceiros - CEVET</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0e8f5 50%, #e8e0f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: transparent;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            max-width: 60px;
+            height: auto;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Seção de Título */
+        .title-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .title-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .title-section p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Grid de Parceiros */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Card do Parceiro */
+        .partner-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(1, 173, 239, 0.25);
+            border: 2px solid #01adef;
+        }
+
+        .partner-logo {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f8f5fb 0%, #f0e8f5 100%);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .partner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .partner-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #01adef;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .partner-description {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .partner-benefit {
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Seção de Rodapé */
+        .footer-section {
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 35px rgba(1, 173, 239, 0.3);
+        }
+
+        .footer-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #01adef;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Botão de Cupom */
+        .coupon-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .coupon-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(1, 173, 239, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .modal-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .coupon-box {
+            background: linear-gradient(135deg, #f8f5fb 0%, #f0e8f5 100%);
+            border: 2px dashed #01adef;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .coupon-code {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #01adef;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            word-break: break-all;
+        }
+
+        .coupon-discount {
+            font-size: 1.2rem;
+            color: #7B2CBF;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .coupon-info {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .modal-button.copy {
+            background: linear-gradient(135deg, #01adef 0%, #7B2CBF 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .modal-button.copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(1, 173, 239, 0.3);
+        }
+
+        .modal-button.close {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+        }
+
+        .modal-button.close:hover {
+            background: #e0e0e0;
+        }
+
+        .copy-success {
+            display: none;
+            color: #4CAF50;
+            font-weight: 600;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .title-section {
+                padding: 30px 20px;
+            }
+
+            .title-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .title-section p {
+                font-size: 1rem;
+            }
+
+            .partners-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .partner-card {
+                padding: 25px;
+            }
+
+            .footer-section {
+                padding: 30px 20px;
+            }
+
+            .footer-section h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/ccMTJaVXQuUWTUzT.png" alt="CEVET Logo">
+                <div class="header-title">CEVET</div>
+            </div>
+        </div>
+
+        <!-- Seção de Título -->
+        <div class="title-section">
+            <h1>🎁 Clube de Parceiros CEVET</h1>
+            <p>Economize mais com os descontos exclusivos dos nossos parceiros. Seu plano de saúde veterinário se paga sozinho com as vantagens do nosso clube!</p>
+        </div>
+
+        <!-- Grid de Parceiros -->
+        <div class="partners-grid">
+            <!-- Animateka -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/PtsdTwHSwOkoaLLN.png" alt="Animateka">
+                </div>
+                <div class="partner-name">Animateka</div>
+                <div class="partner-description">
+                    Manipulação Veterinária especializada. Oferece medicamentos manipulados de qualidade para o cuidado do seu pet.
+                </div>
+                <div class="partner-benefit">15% de desconto no manipulado</div>
+                <button class="coupon-button" onclick="generateCoupon('Animateka', '15%', 'ANIM15CEVET')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Bem Estar Alimentos -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/LcbyrjboIUdZMgRs.png" alt="Bem Estar Alimentos">
+                </div>
+                <div class="partner-name">Bem Estar Alimentos</div>
+                <div class="partner-description">
+                    Alimentos naturais e suplementos alimentares de qualidade. Informe seu CPF na loja para receber o desconto.
+                </div>
+                <div class="partner-benefit">10% de desconto em alimentos naturais</div>
+                <button class="coupon-button" onclick="generateCoupon('Bem Estar Alimentos', '10%', 'BEMESTAR10')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Bom Pet -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/RarebzZrkiADncAR.png" alt="Bom Pet">
+                </div>
+                <div class="partner-name">Bom Pet</div>
+                <div class="partner-description">
+                    Casa de ração especializada em produtos de qualidade para a alimentação do seu melhor amigo.
+                </div>
+                <div class="partner-benefit">10% de desconto na casa de ração</div>
+                <button class="coupon-button" onclick="generateCoupon('Bom Pet', '10%', 'BOMPET10')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Farmapet CEVET -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/EStLOeXgWTbQWxgT.png" alt="Farmapet CEVET">
+                </div>
+                <div class="partner-name">Farmapet CEVET</div>
+                <div class="partner-description">
+                    Farmácia especializada em medicamentos veterinários. Oferece medicamentos com qualidade garantida.
+                </div>
+                <div class="partner-benefit">10% de desconto em medicamentos</div>
+                <button class="coupon-button" onclick="generateCoupon('Farmapet CEVET', '10%', 'FARMAPET10')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Gisa Marum Seguros -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/ljikznueUpIZaWgw.png" alt="Gisa Marum Seguros">
+                </div>
+                <div class="partner-name">Gisa Marum Seguros</div>
+                <div class="partner-description">
+                    Corretora de seguros com condições especiais para membros do plano CEVET. Entre em contato para conhecer as vantagens.
+                </div>
+                <div class="partner-benefit">Condições especiais em seguros</div>
+                <button class="coupon-button" onclick="generateCoupon('Gisa Marum Seguros', 'Especial', 'GISA2024')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Morita Centro Automotivo -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/VbiSJcEPwcIAVuBz.png" alt="Morita">
+                </div>
+                <div class="partner-name">Morita Centro Automotivo</div>
+                <div class="partner-description">
+                    Serviços automotivos completos. Oferece descontos em troca de óleo, serviços de mecânica e elétrica.
+                </div>
+                <div class="partner-benefit">10% em troca de óleo e 5% em mecânica</div>
+                <button class="coupon-button" onclick="generateCoupon('Morita Centro Automotivo', '10% - 5%', 'MORITA10')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Multifarma -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/SeBzBcBMXPWzWYLe.png" alt="Multifarma">
+                </div>
+                <div class="partner-name">Grupo Multifarma</div>
+                <div class="partner-description">
+                    Rede de farmácias com medicamentos de referência e genéricos. Informe seu CPF para receber o desconto.
+                </div>
+                <div class="partner-benefit">12% em marcas e 20% em genéricos</div>
+                <button class="coupon-button" onclick="generateCoupon('Grupo Multifarma', '12% - 20%', 'MULTI20')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Next Go Saúde -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/EGkgYXxRAphTMrWx.png" alt="Next Go Saúde">
+                </div>
+                <div class="partner-name">Next Go Saúde</div>
+                <div class="partner-description">
+                    Telemedicina com atendimento 24h por dia, 7 dias por semana. Consultas ilimitadas com especialistas.
+                </div>
+                <div class="partner-benefit">Telemedicina 24h com +30 especialidades</div>
+                <button class="coupon-button" onclick="generateCoupon('Next Go Saúde', 'Ilimitado', 'NEXTGO24')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Pet Mendes -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/yETBmzPMRaXokSYS.png" alt="Pet Mendes">
+                </div>
+                <div class="partner-name">Pet Mendes PetShop</div>
+                <div class="partner-description">
+                    PetShop completo com banho, tosa e produtos. Descontos diferenciados conforme seu plano CEVET.
+                </div>
+                <div class="partner-benefit">Até 20% de desconto em banho e tosa</div>
+                <button class="coupon-button" onclick="generateCoupon('Pet Mendes PetShop', '20%', 'PETMENDES20')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Sorria Saúde -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/qfoIrQNwbbuZGhuQ.png" alt="Sorria Saúde">
+                </div>
+                <div class="partner-name">Sorria Saúde</div>
+                <div class="partner-description">
+                    Clínica odontológica, medicina e estética. Oferece serviços odontológicos com desconto especial para membros.
+                </div>
+                <div class="partner-benefit">10% de desconto em serviços odontológicos</div>
+                <button class="coupon-button" onclick="generateCoupon('Sorria Saúde', '10%', 'SORRIA10')">🎁 Gerar Cupom</button>
+            </div>
+
+            <!-- Única Dental Med -->
+            <div class="partner-card">
+                <div class="partner-logo">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663221039014/BlHwHunYkTIByqwe.png" alt="Única Dental Med">
+                </div>
+                <div class="partner-name">Única Dental Med</div>
+                <div class="partner-description">
+                    Clínica odontológica especializada. Oferece produtos e serviços dentários com desconto para membros do clube.
+                </div>
+                <div class="partner-benefit">10% de desconto em produtos e serviços</div>
+                <button class="coupon-button" onclick="generateCoupon('Única Dental Med', '10%', 'UNICA10')">🎁 Gerar Cupom</button>
+            </div>
+        </div>
+
+        <!-- Seção de Rodapé -->
+        <div class="footer-section">
+            <h2>💰 Economize Mais com Nossos Parceiros!</h2>
+            <p>Seu plano de saúde veterinário se paga sozinho com os descontos exclusivos do Clube CEVET. Quanto mais você usa, mais economiza!</p>
+            <a href="https://www.planocevetpiedade.com/carteirinha-1" class="cta-button">Ver Minha Carteirinha</a>
+        </div>
+    </div>
+
+    <!-- Modal de Cupom -->
+    <div id="couponModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 Seu Cupom</h2>
+                <p id="partnerName"></p>
+            </div>
+            <div class="coupon-box">
+                <div class="coupon-discount" id="discountText"></div>
+                <div class="coupon-code" id="couponCode"></div>
+                <div class="coupon-info">Válido por 30 dias</div>
+            </div>
+            <div id="copySuccess" class="copy-success">✓ Cupom copiado!</div>
+            <div class="modal-buttons">
+                <button class="modal-button copy" onclick="copyCoupon()">📋 Copiar Cupom</button>
+                <button class="modal-button close" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCoupon = '';
+
+        function generateCoupon(partnerName, discount, couponCode) {
+            // Atualizar o modal com as informações
+            document.getElementById('partnerName').textContent = partnerName;
+            document.getElementById('discountText').textContent = 'Desconto: ' + discount;
+            document.getElementById('couponCode').textContent = couponCode;
+            currentCoupon = couponCode;
+            
+            // Limpar mensagem de sucesso
+            document.getElementById('copySuccess').style.display = 'none';
+            
+            // Mostrar modal
+            document.getElementById('couponModal').style.display = 'block';
+        }
+
+        function copyCoupon() {
+            // Copiar para clipboard
+            navigator.clipboard.writeText(currentCoupon).then(() => {
+                // Mostrar mensagem de sucesso
+                const successMsg = document.getElementById('copySuccess');
+                successMsg.style.display = 'block';
+                
+                // Esconder mensagem após 2 segundos
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 2000);
+            }).catch(() => {
+                // Fallback para navegadores antigos
+                const textarea = document.createElement('textarea');
+                textarea.value = currentCoupon;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                const successMsg = document.getElementById('copySuccess');
+                successMsg.style.display = 'block';
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 2000);
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('couponModal').style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('couponModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
